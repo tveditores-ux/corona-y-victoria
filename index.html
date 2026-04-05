@@ -6,122 +6,64 @@
 <title>Una Corona, Una Victoria</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --parchment:#faf6f0;--ink:#2c1810;--ink-light:#5a3e2b;
-    --gold:#b8860b;--gold-light:#d4a830;--gold-glow:rgba(184,134,11,.15);
-    --crimson:#8b1a1a;--crimson-light:#a02020;--red-letter:#b91c1c;
-    --shadow:rgba(44,24,16,.08);
-    --zoom:1;
-  }
+  :root{--parchment:#faf6f0;--ink:#2c1810;--ink-light:#5a3e2b;--gold:#b8860b;--gold-light:#d4a830;--gold-glow:rgba(184,134,11,.15);--crimson:#8b1a1a;--crimson-light:#a02020;--red-letter:#b91c1c;--shadow:rgba(44,24,16,.08)}
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#e8e0d0;background-image:radial-gradient(ellipse at 20% 50%,rgba(184,134,11,.05) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(139,26,26,.03) 0%,transparent 50%);min-height:100vh;font-family:'Lora',Georgia,serif;color:var(--ink);padding:20px}
-
-  /* Toolbar */
-  .toolbar{position:sticky;top:0;z-index:100;max-width:800px;margin:0 auto;background:linear-gradient(135deg,#2c1810,#3d2518);border-radius:12px 12px 0 0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.3)}
-  .toolbar-group{display:flex;gap:2px;align-items:center;padding:0 6px;border-right:1px solid rgba(255,255,255,.1)}
-  .toolbar-group:last-child{border-right:none}
+  .toolbar{position:sticky;top:0;z-index:100;max-width:840px;margin:0 auto;background:linear-gradient(135deg,#2c1810,#3d2518);border-radius:12px 12px 0 0;padding:10px 16px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+  .toolbar-group{display:flex;gap:2px;align-items:center;padding:0 6px;border-right:1px solid rgba(255,255,255,.1)}.toolbar-group:last-child{border-right:none}
   .toolbar button{background:0 0;border:none;color:#d4c4a8;width:34px;height:34px;border-radius:6px;cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:'Lora',serif;position:relative}
-  .toolbar button:hover{background:rgba(255,255,255,.12);color:var(--gold-light)}
-  .toolbar button:active,.toolbar button.active{background:rgba(184,134,11,.25);color:var(--gold-light)}
+  .toolbar button:hover{background:rgba(255,255,255,.12);color:var(--gold-light)}.toolbar button:active,.toolbar button.active{background:rgba(184,134,11,.25);color:var(--gold-light)}
   .toolbar button[title]:hover::after{content:attr(title);position:absolute;bottom:-30px;left:50%;transform:translateX(-50%);background:#1a0e08;color:#d4c4a8;padding:3px 8px;border-radius:4px;font-size:11px;white-space:nowrap;pointer-events:none;z-index:10}
-  .color-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);cursor:pointer;transition:transform .2s}
-  .color-dot:hover{transform:scale(1.2);border-color:var(--gold)}
+  .color-dot{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.2);cursor:pointer;transition:transform .2s}.color-dot:hover{transform:scale(1.2);border-color:var(--gold)}
   .zoom-label{color:#d4c4a8;font-size:11px;font-family:'Lora',serif;min-width:36px;text-align:center;user-select:none}
-
-  /* Tabs */
-  .tab-bar{max-width:800px;margin:0 auto;display:flex;background:#3d2518;border-top:1px solid rgba(255,255,255,.08)}
-  .tab-btn{flex:1;padding:10px 12px;background:0 0;border:none;color:#a08060;font-family:'Playfair Display',serif;font-size:13px;cursor:pointer;transition:.2s;border-bottom:3px solid transparent}
-  .tab-btn:hover{color:#d4c4a8}
-  .tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold);background:rgba(184,134,11,.08)}
-
-  /* Notebook */
-  .notebook{max-width:800px;margin:0 auto;background:var(--parchment);min-height:90vh;box-shadow:0 0 0 1px rgba(0,0,0,.05),4px 4px 20px var(--shadow),8px 8px 40px rgba(0,0,0,.06),inset 0 0 80px rgba(0,0,0,.02);border-radius:0 0 4px 4px;position:relative;overflow:hidden}
-  .spine{position:absolute;left:0;top:0;bottom:0;width:40px;z-index:3;pointer-events:none}
-  .spine-hole{width:18px;height:18px;background:#e8e0d0;border-radius:50%;position:absolute;left:12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
-
-  /* Zoom container */
-  .zoom-wrap{transform-origin:top left;transition:transform .2s}
-  .content{position:relative;z-index:5;padding:40px 50px 60px 70px;outline:none;line-height:1.9;font-size:16px;min-height:80vh}
-  .content:focus{outline:none}
-  .tab-content{display:none}
-  .tab-content.active{display:block}
-
-  /* Buena Noticia */
-  .buena-noticia{text-align:center;margin-bottom:8px;font-family:'Dancing Script',cursive;font-size:1.75em;color:var(--gold);font-weight:700;letter-spacing:1px}
+  .tab-bar{max-width:840px;margin:0 auto;display:flex;background:#3d2518;border-top:1px solid rgba(255,255,255,.08)}
+  .tab-btn{flex:1;padding:10px 12px;background:0 0;border:none;color:#a08060;font-family:'Playfair Display',serif;font-size:13px;cursor:pointer;transition:.2s;border-bottom:3px solid transparent}.tab-btn:hover{color:#d4c4a8}.tab-btn.active{color:var(--gold-light);border-bottom-color:var(--gold);background:rgba(184,134,11,.08)}
+  .notebook{max-width:840px;margin:0 auto;background:var(--parchment);min-height:90vh;box-shadow:0 0 0 1px rgba(0,0,0,.05),4px 4px 20px var(--shadow),8px 8px 40px rgba(0,0,0,.06),inset 0 0 80px rgba(0,0,0,.02);border-radius:0 0 4px 4px;position:relative;overflow:hidden}
+  .spine{position:absolute;left:0;top:0;bottom:0;width:40px;z-index:3;pointer-events:none}.spine-hole{width:18px;height:18px;background:#e8e0d0;border-radius:50%;position:absolute;left:12px;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+  .content{position:relative;z-index:5;padding:40px 50px 60px 70px;outline:none;line-height:1.8;font-size:20px;min-height:80vh}.content:focus{outline:none}
+  .tab-content{display:none}.tab-content.active{display:block}
+  .buena-noticia{text-align:center;margin-bottom:8px;font-family:'Dancing Script',cursive;font-size:1.5em;color:var(--gold);font-weight:700;letter-spacing:1px}
   .promesa-box{text-align:center;margin-bottom:20px;padding:10px 20px;border:1px solid rgba(185,28,28,.15);border-radius:8px;background:rgba(185,28,28,.03)}
-  .promesa-ref{color:var(--red-letter);font-weight:700;font-size:.8125em;font-family:'Playfair Display',serif}
-  .promesa-text{color:var(--red-letter);font-style:italic;font-size:.9375em;line-height:1.6;display:block;margin-top:4px}
-
-  /* Typography — all em-based for proportional zoom */
-  .titulo-principal{font-family:'Playfair Display',serif;font-size:2.375em;font-weight:900;color:var(--crimson);text-align:center;margin-bottom:.1em;line-height:1.2;letter-spacing:1px}
-  .subtitulo{font-family:'Dancing Script',cursive;font-size:1.25em;color:var(--gold);text-align:center;margin-bottom:1.5em}
-  .verso-ref{color:var(--red-letter);font-weight:700;font-size:.8125em;font-family:'Playfair Display',serif;letter-spacing:.3px}
-  .verso-text{color:var(--red-letter);font-style:italic;font-size:.9375em;line-height:1.6;display:block;margin:.375em 0 .625em;padding:.5em .875em;border-left:3px solid var(--red-letter);background:rgba(185,28,28,.04);border-radius:0 6px 6px 0}
-  .texto-base{text-align:center;color:var(--ink-light);font-size:.875em;margin-bottom:.5em;padding:.625em 1.25em;border-left:3px solid var(--gold);border-right:3px solid var(--gold);display:inline-block;width:100%;background:var(--gold-glow);border-radius:4px}
-  .separador{text-align:center;margin:1.75em 0;color:var(--gold);font-size:1.125em;letter-spacing:12px}
-  .seccion-titulo{font-family:'Playfair Display',serif;font-size:1.375em;font-weight:700;color:var(--crimson);margin-top:1.75em;margin-bottom:.25em}
-  .seccion-numero{font-family:'Dancing Script',cursive;font-size:2.625em;color:var(--gold);font-weight:700;line-height:1;display:inline-block;margin-right:.5em;vertical-align:middle}
-  .seccion-sub{color:var(--gold);font-style:italic;font-size:.875em;margin-bottom:.625em}
-  .detalle-label{font-weight:700;color:var(--crimson-light);font-size:.9375em;margin-top:1em;display:block;font-family:'Playfair Display',serif;letter-spacing:.5px}
-  .para-recordar{background:linear-gradient(135deg,var(--gold-glow),rgba(184,134,11,.06));border-left:4px solid var(--gold);padding:.75em 1em;margin:1em 0;border-radius:0 8px 8px 0;font-style:italic;font-family:'Playfair Display',serif;font-size:.9375em;color:var(--ink-light)}
-  .punto-impacto{padding-left:1.25em;position:relative;margin:.375em 0}
-  .punto-impacto::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:.625em;top:.15em}
-  .conclusion-box{background:linear-gradient(135deg,rgba(139,26,26,.06),rgba(184,134,11,.06));border:1px solid rgba(184,134,11,.2);border-radius:12px;padding:1.25em 1.5em;margin-top:1.5em}
-  .conclusion-titulo{font-family:'Playfair Display',serif;font-size:1.25em;font-weight:700;color:var(--crimson);margin-bottom:.5em}
-  .tesis-central{background:linear-gradient(135deg,rgba(139,26,26,.08),rgba(139,26,26,.03));border:2px solid var(--crimson);border-radius:10px;padding:1em 1.25em;margin:1.25em 0;text-align:center;font-family:'Playfair Display',serif;font-size:1.0625em;color:var(--crimson);font-weight:600;line-height:1.6}
-  .cielo-box{background:linear-gradient(135deg,rgba(26,82,118,.08),rgba(184,134,11,.08));border:2px solid var(--gold);border-radius:10px;padding:1.125em 1.375em;margin:1.25em 0;text-align:center;font-family:'Playfair Display',serif;font-size:1em;color:var(--ink);line-height:1.7}
-
-  /* Minimal */
-  .min-section{margin-bottom:1.75em}
-  .min-title{font-family:'Playfair Display',serif;font-size:1.125em;font-weight:700;color:var(--crimson);margin-bottom:.25em}
-  .min-sub{color:var(--gold);font-size:.8125em;font-style:italic;margin-bottom:.5em}
-  .min-body{font-size:.9375em;line-height:1.7;color:var(--ink-light)}
-  .min-body b{color:var(--ink)}
-  .min-frase{font-family:'Playfair Display',serif;font-size:.875em;font-style:italic;color:var(--gold);margin-top:.625em;padding-left:.875em;border-left:3px solid var(--gold)}
-  .min-conclusion{margin-top:1.75em;padding:1em 1.25em;border:1px solid rgba(184,134,11,.25);border-radius:10px;background:rgba(184,134,11,.04)}
-  .min-arrow{color:var(--gold);font-weight:700}
-
-  /* Presentation */
-  .pres-slide{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2.5em 3.75em;border-bottom:2px solid rgba(184,134,11,.15)}
-  .pres-slide:last-child{border-bottom:none}
-  .pres-buena{font-family:'Dancing Script',cursive;font-size:2.25em;color:var(--gold);margin-bottom:.75em}
-  .pres-titulo{font-family:'Playfair Display',serif;font-size:2.75em;font-weight:900;color:var(--crimson);margin-bottom:.25em;line-height:1.2}
-  .pres-sub{font-family:'Dancing Script',cursive;font-size:1.375em;color:var(--gold);margin-bottom:1.5em}
-  .pres-verso-ref{color:var(--red-letter);font-weight:700;font-size:1em;font-family:'Playfair Display',serif;margin-bottom:.375em}
-  .pres-verso-text{color:var(--red-letter);font-style:italic;font-size:1.25em;line-height:1.5;max-width:600px;margin:0 auto 1.25em}
-  .pres-section-num{font-family:'Dancing Script',cursive;font-size:4em;color:var(--gold);font-weight:700;margin-bottom:.25em}
-  .pres-section-title{font-family:'Playfair Display',serif;font-size:2.125em;font-weight:700;color:var(--crimson);margin-bottom:.375em}
-  .pres-section-sub{color:var(--gold);font-style:italic;font-size:1.0625em;margin-bottom:1.25em}
-  .pres-frase{font-family:'Playfair Display',serif;font-size:1.125em;font-style:italic;color:var(--ink-light);max-width:580px;margin:1em auto 0;line-height:1.6}
-  .pres-arrow-row{display:flex;align-items:center;justify-content:center;gap:1em;margin:.625em 0;font-family:'Playfair Display',serif;font-size:1.25em}
-  .pres-arrow-left{color:var(--ink-light);text-align:right;min-width:180px}
-  .pres-arrow-icon{color:var(--gold);font-size:1.4em;font-weight:700}
-  .pres-arrow-right{color:var(--crimson);font-weight:700;text-align:left;min-width:180px}
-
-  @media print{
-    body{background:#fff;padding:0}.toolbar,.tab-bar{display:none!important}
-    .notebook{box-shadow:none;max-width:100%;border-radius:0}.spine{display:none}
-    .content{padding:30px 50px}
-    .pres-slide{min-height:auto;page-break-after:always;padding:60px 40px}
-  }
-  @media(max-width:600px){
-    body{padding:8px}.toolbar{border-radius:10px 10px 0 0;padding:8px 10px}
-    .content{padding:30px 24px 40px 52px}
-    .spine-hole{left:6px;width:14px;height:14px}
-    .tab-btn{font-size:11px;padding:8px 6px}
-    .pres-slide{padding:1.875em 1.25em;min-height:60vh}
-    .pres-arrow-row{flex-direction:column;gap:.25em}
-    .pres-arrow-left,.pres-arrow-right{min-width:auto;text-align:center}
-  }
+  .promesa-ref{color:var(--red-letter);font-weight:700;font-size:.7em;font-family:'Playfair Display',serif}.promesa-text{color:var(--red-letter);font-style:italic;font-size:.85em;line-height:1.6;display:block;margin-top:4px}
+  .titulo-principal{font-family:'Playfair Display',serif;font-size:2em;font-weight:900;color:var(--crimson);text-align:center;margin-bottom:.1em;line-height:1.2;letter-spacing:1px}
+  .subtitulo{font-family:'Dancing Script',cursive;font-size:1.1em;color:var(--gold);text-align:center;margin-bottom:1.2em}
+  .verso-ref{color:var(--red-letter);font-weight:700;font-size:.7em;font-family:'Playfair Display',serif;letter-spacing:.3px}
+  .verso-text{color:var(--red-letter);font-style:italic;font-size:.85em;line-height:1.6;display:block;margin:.3em 0 .6em;padding:.5em .8em;border-left:3px solid var(--red-letter);background:rgba(185,28,28,.04);border-radius:0 6px 6px 0}
+  .texto-base{text-align:center;color:var(--ink-light);font-size:.8em;margin-bottom:.5em;padding:.5em 1em;border-left:3px solid var(--gold);border-right:3px solid var(--gold);display:inline-block;width:100%;background:var(--gold-glow);border-radius:4px}
+  .separador{text-align:center;margin:1.4em 0;color:var(--gold);font-size:1em;letter-spacing:12px}
+  .seccion-titulo{font-family:'Playfair Display',serif;font-size:1.2em;font-weight:700;color:var(--crimson);margin-top:1.4em;margin-bottom:.2em}
+  .seccion-numero{font-family:'Dancing Script',cursive;font-size:2.2em;color:var(--gold);font-weight:700;line-height:1;display:inline-block;margin-right:.4em;vertical-align:middle}
+  .seccion-sub{color:var(--gold);font-style:italic;font-size:.75em;margin-bottom:.5em}
+  .detalle-label{font-weight:700;color:var(--crimson-light);font-size:.85em;margin-top:.8em;display:block;font-family:'Playfair Display',serif;letter-spacing:.5px}
+  .para-recordar{background:linear-gradient(135deg,var(--gold-glow),rgba(184,134,11,.06));border-left:4px solid var(--gold);padding:.6em .8em;margin:.8em 0;border-radius:0 8px 8px 0;font-style:italic;font-family:'Playfair Display',serif;font-size:.85em;color:var(--ink-light)}
+  .punto-impacto{padding-left:1.2em;position:relative;margin:.3em 0}.punto-impacto::before{content:'✦';position:absolute;left:0;color:var(--gold);font-size:.5em;top:.3em}
+  .conclusion-box{background:linear-gradient(135deg,rgba(139,26,26,.06),rgba(184,134,11,.06));border:1px solid rgba(184,134,11,.2);border-radius:12px;padding:1em 1.2em;margin-top:1.2em}
+  .conclusion-titulo{font-family:'Playfair Display',serif;font-size:1.1em;font-weight:700;color:var(--crimson);margin-bottom:.4em}
+  .tesis-central{background:linear-gradient(135deg,rgba(139,26,26,.08),rgba(139,26,26,.03));border:2px solid var(--crimson);border-radius:10px;padding:.8em 1em;margin:1em 0;text-align:center;font-family:'Playfair Display',serif;font-size:.9em;color:var(--crimson);font-weight:600;line-height:1.6}
+  .cielo-box{background:linear-gradient(135deg,rgba(26,82,118,.08),rgba(184,134,11,.08));border:2px solid var(--gold);border-radius:10px;padding:.9em 1.1em;margin:1em 0;text-align:center;font-family:'Playfair Display',serif;font-size:.9em;color:var(--ink);line-height:1.7}
+  .min-section{margin-bottom:1.4em}.min-title{font-family:'Playfair Display',serif;font-size:1em;font-weight:700;color:var(--crimson);margin-bottom:.2em}.min-sub{color:var(--gold);font-size:.7em;font-style:italic;margin-bottom:.4em}.min-body{font-size:.85em;line-height:1.7;color:var(--ink-light)}.min-body b{color:var(--ink)}.min-frase{font-family:'Playfair Display',serif;font-size:.8em;font-style:italic;color:var(--gold);margin-top:.5em;padding-left:.7em;border-left:3px solid var(--gold)}.min-conclusion{margin-top:1.4em;padding:.8em 1em;border:1px solid rgba(184,134,11,.25);border-radius:10px;background:rgba(184,134,11,.04)}.min-arrow{color:var(--gold);font-weight:700}
+  .pres-slide{min-height:80vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2em 3em;border-bottom:2px solid rgba(184,134,11,.15)}.pres-slide:last-child{border-bottom:none}
+  .pres-buena{font-family:'Dancing Script',cursive;font-size:1.8em;color:var(--gold);margin-bottom:.6em}
+  .pres-titulo{font-family:'Playfair Display',serif;font-size:2.2em;font-weight:900;color:var(--crimson);margin-bottom:.2em;line-height:1.2}
+  .pres-sub{font-family:'Dancing Script',cursive;font-size:1.1em;color:var(--gold);margin-bottom:1.2em}
+  .pres-verso-ref{color:var(--red-letter);font-weight:700;font-size:.8em;font-family:'Playfair Display',serif;margin-bottom:.3em}
+  .pres-verso-text{color:var(--red-letter);font-style:italic;font-size:1em;line-height:1.5;max-width:600px;margin:0 auto 1em}
+  .pres-section-num{font-family:'Dancing Script',cursive;font-size:3.2em;color:var(--gold);font-weight:700;margin-bottom:.2em}
+  .pres-section-title{font-family:'Playfair Display',serif;font-size:1.7em;font-weight:700;color:var(--crimson);margin-bottom:.3em}
+  .pres-section-sub{color:var(--gold);font-style:italic;font-size:.85em;margin-bottom:1em}
+  .pres-frase{font-family:'Playfair Display',serif;font-size:.9em;font-style:italic;color:var(--ink-light);max-width:580px;margin:.8em auto 0;line-height:1.6}
+  .pres-arrow-row{display:flex;align-items:center;justify-content:center;gap:.8em;margin:.4em 0;font-family:'Playfair Display',serif;font-size:1em}
+  .pres-arrow-left{color:var(--ink-light);text-align:right;min-width:180px}.pres-arrow-icon{color:var(--gold);font-size:1.3em;font-weight:700}.pres-arrow-right{color:var(--crimson);font-weight:700;text-align:left;min-width:180px}
+  @media print{body{background:#fff;padding:0}.toolbar,.tab-bar{display:none!important}.notebook{box-shadow:none;max-width:100%;border-radius:0}.spine{display:none}.content{padding:30px 50px}.pres-slide{min-height:auto;page-break-after:always;padding:60px 40px}}
+  @media(max-width:600px){body{padding:8px}.toolbar{border-radius:10px 10px 0 0;padding:8px 10px}.content{padding:30px 24px 40px 52px}.spine-hole{left:6px;width:14px;height:14px}.tab-btn{font-size:11px;padding:8px 6px}.pres-slide{padding:1.5em 1em;min-height:60vh}.pres-arrow-row{flex-direction:column;gap:.2em}.pres-arrow-left,.pres-arrow-right{min-width:auto;text-align:center}}
 </style>
 </head>
 <body>
-
 <div class="toolbar">
   <div class="toolbar-group">
-    <button onclick="zoomOut()" title="Reducir texto" style="font-size:16px;font-weight:700">A-</button>
+    <button onclick="zoomOut()" title="Reducir" style="font-size:16px;font-weight:700">A−</button>
     <span class="zoom-label" id="zoomLabel">100%</span>
-    <button onclick="zoomIn()" title="Agrandar texto" style="font-size:18px;font-weight:700">A+</button>
+    <button onclick="zoomIn()" title="Agrandar" style="font-size:18px;font-weight:700">A+</button>
   </div>
   <div class="toolbar-group">
     <button onclick="execCmd('bold')" title="Negrita"><b>N</b></button>
@@ -144,429 +86,193 @@
     <button onclick="execCmdVal('hiliteColor','#fff9c4')" title="Resaltar">🖍</button>
     <button onclick="execCmdVal('hiliteColor','transparent')" title="Quitar">✕</button>
   </div>
-  <div class="toolbar-group">
-    <button onclick="execCmd('insertUnorderedList')" title="Lista">•</button>
-  </div>
-  <div class="toolbar-group">
-    <button onclick="window.print()" title="Imprimir">🖨</button>
-  </div>
+  <div class="toolbar-group"><button onclick="execCmd('insertUnorderedList')" title="Lista">•</button></div>
+  <div class="toolbar-group"><button onclick="window.print()" title="Imprimir">🖨</button></div>
 </div>
-
 <div class="tab-bar">
   <button class="tab-btn active" onclick="switchTab('completo',this)">✦ Completo</button>
   <button class="tab-btn" onclick="switchTab('minimal',this)">◇ Minimalista</button>
   <button class="tab-btn" onclick="switchTab('presentacion',this)">📺 Presentación</button>
 </div>
-
 <div class="notebook" id="notebook">
-  <div class="spine">
-    <div class="spine-hole" style="top:60px"></div><div class="spine-hole" style="top:180px"></div>
-    <div class="spine-hole" style="top:400px"></div><div class="spine-hole" style="top:620px"></div>
-    <div class="spine-hole" style="top:840px"></div><div class="spine-hole" style="top:1060px"></div>
-    <div class="spine-hole" style="top:1280px"></div><div class="spine-hole" style="top:1500px"></div>
-  </div>
+  <div class="spine"><div class="spine-hole" style="top:60px"></div><div class="spine-hole" style="top:200px"></div><div class="spine-hole" style="top:440px"></div><div class="spine-hole" style="top:680px"></div><div class="spine-hole" style="top:920px"></div><div class="spine-hole" style="top:1160px"></div><div class="spine-hole" style="top:1400px"></div><div class="spine-hole" style="top:1640px"></div></div>
 
-<!-- ===================== TAB COMPLETO ===================== -->
+<!-- ===== COMPLETO ===== -->
 <div class="content tab-content active" contenteditable="true" spellcheck="true" id="tab-completo">
-
   <div class="buena-noticia">Buena Noticia</div>
-  <div class="promesa-box">
-    <span class="promesa-ref">Efesios 2:6</span>
-    <span class="promesa-text">«Y juntamente con él nos resucitó, y asimismo nos hizo sentar en los lugares celestiales con Cristo Jesús.»</span>
-  </div>
-
+  <div class="promesa-box"><span class="promesa-ref">Efesios 2:6 NVI</span><span class="promesa-text">«Y en unión con Cristo Jesús, Dios nos resucitó y nos hizo sentar con él en las regiones celestiales.»</span></div>
   <div class="titulo-principal">Una Corona, Una Victoria</div>
   <div class="subtitulo">Los símbolos que la tierra no entendió y el cielo consumó</div>
-
-  <div class="texto-base">
-    <span class="verso-ref">Lucas 24:50-51</span>
-    <span class="verso-text">«Los sacó hasta cerca de Betania y, alzando sus manos, los bendijo. Y sucedió que, mientras los bendecía, se separó de ellos y fue llevado al cielo.»</span>
-  </div>
-
+  <div class="texto-base"><span class="verso-ref">Lucas 24:50-51 NVI</span><span class="verso-text">«Después los llevó Jesús hasta Betania; allí alzó las manos y los bendijo. Sucedió que, mientras los bendecía, se alejó de ellos y fue llevado al cielo.»</span></div>
   <div class="separador">✦ ✦ ✦</div>
-
   <div class="seccion-titulo">Introducción — La coronación en dos actos</div>
   <p>La coronación de Jesús <b>no ocurrió en el pretorio</b>. Lo que ocurrió allí fue la <b>sombra profética</b> — el ensayo terrenal de lo que el cielo ejecutaría después.</p>
   <p>Los soldados pusieron sobre Jesús cada símbolo de una coronación real. Pero esos fueron los símbolos. <b>La coronación verdadera ocurrió cuando ascendió al Padre.</b></p>
-  <p><span class="verso-ref">Hechos 1:9</span></p>
-  <span class="verso-text">«Viéndolo ellos, fue alzado, y lo recibió una nube que lo ocultó de sus ojos.»</span>
-  <p><span class="verso-ref">Filipenses 2:9</span></p>
-  <span class="verso-text">«Por lo cual Dios también lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre.»</span>
-  <p><span class="verso-ref">Hebreos 1:3</span></p>
-  <span class="verso-text">«...se sentó a la diestra de la Majestad en las alturas.»</span>
+  <p><span class="verso-ref">Hechos 1:9 NVI</span></p><span class="verso-text">«Habiendo dicho esto, mientras ellos lo miraban, fue llevado a las alturas hasta que una nube lo ocultó de su vista.»</span>
+  <p><span class="verso-ref">Filipenses 2:9 NVI</span></p><span class="verso-text">«Por eso Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre.»</span>
+  <p><span class="verso-ref">Hebreos 1:3 NVI</span></p><span class="verso-text">«...después de llevar a cabo la purificación de los pecados, se sentó a la derecha de la Majestad en las alturas.»</span>
   <div class="tesis-central">En la tierra, los hombres le pusieron símbolos de burla.<br>En el cielo, el Padre los convirtió en realidad eterna.</div>
-
   <div class="separador">✦ ✦ ✦</div>
 
-  <!-- I -->
   <div class="seccion-titulo"><span class="seccion-numero">I.</span> La Corona de Espinas</div>
   <div class="seccion-sub">Maldición en la tierra → Gloria en el cielo</div>
   <span class="detalle-label">🔍 En la tierra:</span>
-  <p><span class="verso-ref">Mateo 27:29</span></p><span class="verso-text">«Y pusieron sobre su cabeza una corona tejida de espinas.»</span>
+  <p><span class="verso-ref">Mateo 27:29 NVI</span></p><span class="verso-text">«Luego trenzaron una corona de espinas y se la colocaron en la cabeza.»</span>
   <span class="detalle-label">💎 Lo escondido:</span>
   <p>Cuando Adán cayó, la tierra produjo espinos como fruto de la maldición. Esos mismos espinos fueron puestos sobre Jesús. <b>Él cargó el fruto de la maldición.</b></p>
-  <p><span class="verso-ref">Génesis 3:17-18</span></p><span class="verso-text">«Maldita será la tierra por tu causa... espinos y cardos te producirá.»</span>
+  <p><span class="verso-ref">Génesis 3:17-18 NVI</span></p><span class="verso-text">«¡Maldita será la tierra por tu culpa! ...Te producirá cardos y espinas.»</span>
   <span class="detalle-label">👑 En el cielo:</span>
-  <p><span class="verso-ref">Hebreos 2:9</span></p><span class="verso-text">«Pero vemos a aquel que fue hecho un poco menor que los ángeles, a Jesús, coronado de gloria y de honra.»</span>
+  <p><span class="verso-ref">Hebreos 2:9 NVI</span></p><span class="verso-text">«Sin embargo, vemos a Jesús... ahora coronado de gloria y honra.»</span>
   <span class="detalle-label">⚡ Impacto:</span>
   <div class="punto-impacto">La maldición ya fue cargada — no te corresponde a ti llevarla</div>
-  <p><span class="verso-ref">Isaías 61:3</span></p><span class="verso-text">«...gloria en lugar de ceniza, óleo de gozo en lugar de luto, manto de alegría en lugar del espíritu angustiado.»</span>
+  <p><span class="verso-ref">Isaías 61:3 NVI</span></p><span class="verso-text">«...una corona de belleza en vez de cenizas, aceite de alegría en vez de luto, traje de fiesta en vez de espíritu de desaliento.»</span>
   <div class="para-recordar">✦ «Le pusieron espinas. El Padre le puso gloria. Y lo que Él lleva, tú lo heredas.»</div>
-
   <div class="separador">✦ ✦ ✦</div>
 
-  <!-- II -->
   <div class="seccion-titulo"><span class="seccion-numero">II.</span> El Manto Púrpura</div>
   <div class="seccion-sub">Parodia en la tierra → Majestad en el cielo</div>
   <span class="detalle-label">🔍 En la tierra:</span>
-  <p><span class="verso-ref">Mateo 27:28</span></p><span class="verso-text">«Y desnudándole, le echaron encima un manto de escarlata.»</span>
+  <p><span class="verso-ref">Mateo 27:28 NVI</span></p><span class="verso-text">«Le quitaron la ropa y le pusieron un manto de color escarlata.»</span>
   <span class="detalle-label">💎 Lo escondido:</span>
-  <p>El púrpura era color de reyes. Cumplían la profecía de Judá sin saberlo. Su realeza no dependía de un manto prestado.</p>
-  <p><span class="verso-ref">Génesis 49:10</span></p><span class="verso-text">«No será quitado el cetro de Judá, ni el legislador de entre sus pies, hasta que venga Siloh.»</span>
+  <p>El púrpura era color de reyes. Cumplían la profecía de Judá sin saberlo.</p>
+  <p><span class="verso-ref">Génesis 49:10 NVI</span></p><span class="verso-text">«El cetro no se apartará de Judá, ni de entre sus pies el bastón de mando, hasta que llegue el verdadero rey.»</span>
   <span class="detalle-label">👑 En el cielo:</span>
-  <p><span class="verso-ref">Salmo 93:1</span></p><span class="verso-text">«Jehová reina; se vistió de magnificencia; Jehová se vistió, se ciñó de poder.»</span>
-  <p><span class="verso-ref">Daniel 7:14</span></p><span class="verso-text">«Y le fue dado dominio, gloria y reino, para que todos los pueblos, naciones y lenguas le sirvieran.»</span>
+  <p><span class="verso-ref">Salmo 93:1 NVI</span></p><span class="verso-text">«El Señor reina, revestido de esplendor; el Señor se ha revestido de grandeza y ha desplegado su poder.»</span>
+  <p><span class="verso-ref">Daniel 7:14 NVI</span></p><span class="verso-text">«Se le dio autoridad, poder y majestad. ¡Todos los pueblos, naciones y lenguas lo adoraron!»</span>
   <span class="detalle-label">⚡ Impacto:</span>
-  <p><span class="verso-ref">Isaías 61:10</span></p><span class="verso-text">«Me vistió con vestiduras de salvación, me rodeó de manto de justicia.»</span>
+  <p><span class="verso-ref">Isaías 61:10 NVI</span></p><span class="verso-text">«Me vistió con ropas de salvación y me cubrió con el manto de la justicia.»</span>
   <div class="para-recordar">✦ «Lo vistieron de burla. El Padre lo vistió de majestad. Y a ti te vistió de justicia.»</div>
-
   <div class="separador">✦ ✦ ✦</div>
 
-  <!-- III -->
   <div class="seccion-titulo"><span class="seccion-numero">III.</span> La Caña en Su Mano</div>
   <div class="seccion-sub">Palo de burla → Toda potestad</div>
   <span class="detalle-label">🔍 En la tierra:</span>
-  <p><span class="verso-ref">Mateo 27:29-30</span></p><span class="verso-text">«Y pusieron una caña en su mano derecha... y le quitaron la caña, y le golpeaban en la cabeza.»</span>
+  <p><span class="verso-ref">Mateo 27:29-30 NVI</span></p><span class="verso-text">«Le pusieron una caña en la mano derecha... Luego le quitaron la caña y con ella le golpeaban la cabeza.»</span>
   <span class="detalle-label">💎 Lo escondido:</span>
   <p>La misma mano sustentaba los universos. <b>Toda autoridad ya estaba en sus manos.</b></p>
-  <p><span class="verso-ref">Hebreos 1:3</span></p><span class="verso-text">«...sustentando todas las cosas con la palabra de su poder.»</span>
+  <p><span class="verso-ref">Hebreos 1:3 NVI</span></p><span class="verso-text">«El Hijo es... el que sostiene todas las cosas con su palabra poderosa.»</span>
   <span class="detalle-label">👑 En el cielo:</span>
-  <p><span class="verso-ref">Mateo 28:18</span></p><span class="verso-text">«Toda potestad me es dada en el cielo y en la tierra.»</span>
-  <p><span class="verso-ref">Salmo 110:2</span></p><span class="verso-text">«Jehová enviará desde Sion la vara de tu poder; domina en medio de tus enemigos.»</span>
+  <p><span class="verso-ref">Mateo 28:18 NVI</span></p><span class="verso-text">«Se me ha dado toda autoridad en el cielo y en la tierra.»</span>
+  <p><span class="verso-ref">Salmo 110:2 NVI</span></p><span class="verso-text">«El Señor extenderá desde Sion el poder de tu cetro. ¡Domina en medio de tus enemigos!»</span>
   <span class="detalle-label">⚡ Impacto:</span>
-  <p><span class="verso-ref">Lucas 10:19</span></p><span class="verso-text">«He aquí os doy potestad de hollar serpientes y escorpiones, y sobre toda fuerza del enemigo, y nada os dañará.»</span>
-  <div class="para-recordar">✦ «Le dieron un palo. El Padre le dio toda potestad. Y esa potestad opera en ti.»</div>
-
+  <p><span class="verso-ref">Lucas 10:19 NVI</span></p><span class="verso-text">«Les he dado autoridad... para vencer todo el poder del enemigo; nada les podrá hacer daño.»</span>
+  <div class="para-recordar">✦ «Le dieron un palo. El Padre le dio toda autoridad. Y esa autoridad opera en ti.»</div>
   <div class="separador">✦ ✦ ✦</div>
 
-  <!-- IV -->
   <div class="seccion-titulo"><span class="seccion-numero">IV.</span> La Rodilla que se Dobló Primero</div>
   <div class="seccion-sub">Sarcasmo en la tierra → Adoración en el cielo</div>
   <span class="detalle-label">🔍 En la tierra:</span>
-  <p><span class="verso-ref">Mateo 27:29</span></p><span class="verso-text">«E hincando la rodilla delante de él, le escarnecían, diciendo: ¡Salve, Rey de los judíos!»</span>
+  <p><span class="verso-ref">Mateo 27:29 NVI</span></p><span class="verso-text">«Arrodillándose delante de él, se burlaban diciendo: ¡Salve, rey de los judíos!»</span>
   <span class="detalle-label">💎 Lo escondido:</span>
   <p>Fueron los primeros en cumplir lo que todo el universo haría después. <b>La rodilla se dobló igual.</b></p>
   <span class="detalle-label">👑 En el cielo:</span>
-  <p><span class="verso-ref">Filipenses 2:10-11</span></p><span class="verso-text">«Para que en el nombre de Jesús se doble toda rodilla de los que están en los cielos, y en la tierra, y debajo de la tierra; y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span>
+  <p><span class="verso-ref">Filipenses 2:10-11 NVI</span></p><span class="verso-text">«Para que ante el nombre de Jesús se doble toda rodilla en el cielo y en la tierra y debajo de la tierra, y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span>
   <span class="detalle-label">⚡ Impacto:</span>
   <div class="punto-impacto">Tu adoración voluntaria hoy vale más que toda rodilla forzada mañana</div>
   <div class="para-recordar">✦ «Se arrodillaron para burlarse. El universo se arrodilló para adorar. Tu rodilla voluntaria es la que Él esperó.»</div>
-
   <div class="separador">✦ ✦ ✦</div>
 
-  <!-- V -->
   <div class="seccion-titulo"><span class="seccion-numero">V.</span> El Letrero de Pilato</div>
   <div class="seccion-sub">Condena en la tierra → Nombre eterno en el cielo</div>
   <span class="detalle-label">🔍 En la tierra:</span>
-  <p><span class="verso-ref">Juan 19:19-20</span></p><span class="verso-text">«Escribió también Pilato un título, que puso sobre la cruz, el cual decía: JESÚS NAZARENO, REY DE LOS JUDÍOS. Y estaba escrito en hebreo, en griego y en latín.»</span>
+  <p><span class="verso-ref">Juan 19:19-20 NVI</span></p><span class="verso-text">«Pilato mandó que se pusiera sobre la cruz un letrero en el que estuviera escrito: JESÚS DE NAZARET, REY DE LOS JUDÍOS. Estaba escrito en arameo, latín y griego.»</span>
   <span class="detalle-label">💎 Lo escondido:</span>
-  <p>Tres idiomas: religión, cultura y poder. <b>Proclamó su reinado a toda la tierra</b> sin poder retractarse.</p>
-  <p><span class="verso-ref">Juan 19:22</span></p><span class="verso-text">«Respondió Pilato: Lo que he escrito, he escrito.»</span>
+  <p>Tres idiomas: religión, poder y cultura. <b>Proclamó su reinado a toda la tierra</b> sin poder retractarse.</p>
+  <p><span class="verso-ref">Juan 19:22 NVI</span></p><span class="verso-text">«—Lo que he escrito, escrito queda —les contestó Pilato.»</span>
   <span class="detalle-label">👑 En el cielo:</span>
-  <p><span class="verso-ref">Filipenses 2:9</span></p><span class="verso-text">«Por lo cual Dios también lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre.»</span>
+  <p><span class="verso-ref">Filipenses 2:9 NVI</span></p><span class="verso-text">«Por eso Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre.»</span>
   <span class="detalle-label">⚡ Impacto:</span>
   <div class="punto-impacto">Lo que Dios escribe sobre ti es irrevocable</div>
   <div class="para-recordar">✦ «Un gobernador escribió su título en un madero. El Padre lo escribió en la eternidad. Y sobre ti escribió: hijo, hija.»</div>
-
   <div class="separador">✦ ✦ ✦</div>
 
-  <!-- VI -->
   <div class="seccion-titulo"><span class="seccion-numero">VI.</span> Los Dados Sobre Su Ropa</div>
   <div class="seccion-sub">Despojos en la tierra → Herencia desde el cielo</div>
   <span class="detalle-label">🔍 En la tierra:</span>
-  <p><span class="verso-ref">Juan 19:23-24</span></p><span class="verso-text">«Tomaron sus vestidos... La túnica era sin costura, de un solo tejido de arriba abajo. Entonces dijeron: No la partamos, sino echemos suertes.»</span>
+  <p><span class="verso-ref">Juan 19:23-24 NVI</span></p><span class="verso-text">«Cuando los soldados crucificaron a Jesús, tomaron su manto... La túnica no tenía costura, sino que era de una sola pieza, tejida de arriba abajo. —No la dividamos —se dijeron—. Echemos suertes.»</span>
   <span class="detalle-label">💎 Lo escondido:</span>
   <p>Cumplieron la profecía sin haber leído las Escrituras. La túnica sacerdotal no fue rota: su sacerdocio es <b>indivisible</b>.</p>
-  <p><span class="verso-ref">Salmo 22:18</span></p><span class="verso-text">«Repartieron entre sí mis vestidos, y sobre mi ropa echaron suertes.»</span>
+  <p><span class="verso-ref">Salmo 22:18 NVI</span></p><span class="verso-text">«Se reparten entre ellos mi ropa y sobre mi vestidura echan suertes.»</span>
   <span class="detalle-label">👑 En el cielo:</span>
-  <p><span class="verso-ref">Efesios 4:8</span></p><span class="verso-text">«Subiendo a lo alto, llevó cautiva la cautividad, y dio dones a los hombres.»</span>
-  <p><span class="verso-ref">Apocalipsis 3:21</span></p><span class="verso-text">«Al que venciere, le daré que se siente conmigo en mi trono, así como yo he vencido, y me he sentado con mi Padre en su trono.»</span>
+  <p><span class="verso-ref">Efesios 4:8 NVI</span></p><span class="verso-text">«Cuando ascendió a lo alto, se llevó consigo a los cautivos y dio dones a los hombres.»</span>
+  <p><span class="verso-ref">Apocalipsis 3:21 NVI</span></p><span class="verso-text">«Al que salga vencedor le daré el derecho de sentarse conmigo en mi trono, como también yo vencí y me senté con mi Padre en su trono.»</span>
   <span class="detalle-label">⚡ Impacto:</span>
-  <p><span class="verso-ref">Hebreos 4:16</span></p><span class="verso-text">«Acerquémonos, pues, confiadamente al trono de la gracia.»</span>
-  <p><span class="verso-ref">Romanos 8:17</span></p><span class="verso-text">«Y si hijos, también herederos; herederos de Dios y coherederos con Cristo.»</span>
-  <div class="para-recordar">✦ «Le quitaron todo. En el cielo, Él da todo. Repartieron despojos — Él reparte herencia. Y tú eres coheredero.»</div>
-
+  <p><span class="verso-ref">Hebreos 4:16 NVI</span></p><span class="verso-text">«Así que acerquémonos confiadamente al trono de la gracia para recibir misericordia y hallar la gracia que nos ayude en el momento que más la necesitemos.»</span>
+  <p><span class="verso-ref">Romanos 8:17 NVI</span></p><span class="verso-text">«Y, si somos hijos, somos herederos; herederos de Dios y coherederos con Cristo.»</span>
+  <div class="para-recordar">✦ «Le quitaron todo. Él da todo. Repartieron despojos — Él reparte herencia. Tú eres coheredero.»</div>
   <div class="separador">✦ ✦ ✦</div>
 
   <div class="conclusion-box">
-    <div class="conclusion-titulo">De la Sombra a la Realidad</div>
-    <br>
-    <div class="punto-impacto"><b>Espinas</b> → <b>Gloria</b></div>
-    <div class="punto-impacto"><b>Manto</b> → <b>Majestad</b></div>
-    <div class="punto-impacto"><b>Caña</b> → <b>Potestad</b></div>
-    <div class="punto-impacto"><b>Rodilla</b> → <b>Adoración</b></div>
-    <div class="punto-impacto"><b>Letrero</b> → <b>Nombre eterno</b></div>
-    <div class="punto-impacto"><b>Dados</b> → <b>Herencia</b></div>
-    <br>
-    <div class="cielo-box">Cuando ascendió al Padre <span class="verso-ref">(Lucas 24:51)</span>,<br>no fue llevado como víctima — fue recibido como <b>Rey</b>.<br>Todo lo que los hombres le pusieron en burla,<br><b>el Padre se lo puso en gloria.</b></div>
-    <br>
-    <div class="para-recordar"><b>Cierre:</b> Si Dios convirtió seis burlas en coronación... ¿qué no hará con lo que tú estás atravesando hoy?</div>
-    <br>
-    <p><span class="verso-ref">Filipenses 2:9-11</span></p>
-    <span class="verso-text">«Por lo cual Dios también lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre, para que en el nombre de Jesús se doble toda rodilla de los que están en los cielos, y en la tierra, y debajo de la tierra; y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span>
+    <div class="conclusion-titulo">De la Sombra a la Realidad</div><br>
+    <div class="punto-impacto"><b>Espinas</b> → <b>Gloria</b></div><div class="punto-impacto"><b>Manto</b> → <b>Majestad</b></div><div class="punto-impacto"><b>Caña</b> → <b>Potestad</b></div><div class="punto-impacto"><b>Rodilla</b> → <b>Adoración</b></div><div class="punto-impacto"><b>Letrero</b> → <b>Nombre eterno</b></div><div class="punto-impacto"><b>Dados</b> → <b>Herencia</b></div><br>
+    <div class="cielo-box">Cuando ascendió al Padre <span class="verso-ref">(Lucas 24:51)</span>,<br>no fue llevado como víctima — fue recibido como <b>Rey</b>.<br>Todo lo que los hombres le pusieron en burla,<br><b>el Padre se lo puso en gloria.</b></div><br>
+    <div class="para-recordar"><b>Cierre:</b> Si Dios convirtió seis burlas en coronación... ¿qué no hará con lo que tú estás atravesando hoy?</div><br>
+    <p><span class="verso-ref">Filipenses 2:9-11 NVI</span></p><span class="verso-text">«Por eso Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre, para que ante el nombre de Jesús se doble toda rodilla en el cielo y en la tierra y debajo de la tierra, y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span>
   </div>
 </div>
 
-<!-- ===================== TAB MINIMALISTA ===================== -->
+<!-- ===== MINIMALISTA ===== -->
 <div class="content tab-content" contenteditable="true" spellcheck="true" id="tab-minimal">
-
   <div class="buena-noticia">Buena Noticia</div>
-  <div class="promesa-box">
-    <span class="promesa-ref">Efesios 2:6</span>
-    <span class="promesa-text">«Y juntamente con él nos resucitó, y asimismo nos hizo sentar en los lugares celestiales con Cristo Jesús.»</span>
-  </div>
-
+  <div class="promesa-box"><span class="promesa-ref">Efesios 2:6 NVI</span><span class="promesa-text">«Y en unión con Cristo Jesús, Dios nos resucitó y nos hizo sentar con él en las regiones celestiales.»</span></div>
   <div class="titulo-principal">Una Corona, Una Victoria</div>
   <div class="subtitulo">Los símbolos que la tierra no entendió y el cielo consumó</div>
-
   <div class="separador">✦ ✦ ✦</div>
-
-  <!-- INTRO -->
   <div class="seccion-titulo">Introducción — La coronación en dos actos</div>
-  <p>La coronación de Jesús <b>no ocurrió en el pretorio</b>. Lo que ocurrió allí fue la <b>sombra profética</b> — el ensayo terrenal de lo que el cielo ejecutaría después. Los soldados pusieron sobre Jesús cada símbolo de una coronación real: corona, manto, cetro, reverencia, proclamación y herencia. Pero esos fueron los símbolos. <b>La coronación verdadera ocurrió cuando ascendió al Padre.</b></p>
-  <p><span class="verso-ref">Lucas 24:50-51</span></p>
-  <span class="verso-text">«Los sacó hasta cerca de Betania y, alzando sus manos, los bendijo. Y sucedió que, mientras los bendecía, se separó de ellos y fue llevado al cielo.»</span>
-  <p><span class="verso-ref">Hechos 1:9</span></p>
-  <span class="verso-text">«Viéndolo ellos, fue alzado, y lo recibió una nube que lo ocultó de sus ojos.»</span>
-  <p><span class="verso-ref">Filipenses 2:9</span></p>
-  <span class="verso-text">«Dios lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre.»</span>
-  <p><span class="verso-ref">Hebreos 1:3</span></p>
-  <span class="verso-text">«...se sentó a la diestra de la Majestad en las alturas.»</span>
-
+  <p>La coronación de Jesús <b>no ocurrió en el pretorio</b>. Lo que ocurrió allí fue la <b>sombra profética</b>. Los soldados pusieron cada símbolo de una coronación real: corona, manto, cetro, reverencia, proclamación y herencia. Pero esos fueron los símbolos. <b>La coronación verdadera ocurrió cuando ascendió al Padre.</b></p>
+  <p><span class="verso-ref">Lucas 24:50-51 NVI</span></p><span class="verso-text">«Después los llevó Jesús hasta Betania; allí alzó las manos y los bendijo. Sucedió que, mientras los bendecía, se alejó de ellos y fue llevado al cielo.»</span>
+  <p><span class="verso-ref">Hechos 1:9 NVI</span></p><span class="verso-text">«Habiendo dicho esto, mientras ellos lo miraban, fue llevado a las alturas hasta que una nube lo ocultó de su vista.»</span>
+  <p><span class="verso-ref">Filipenses 2:9 NVI</span></p><span class="verso-text">«Por eso Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre.»</span>
+  <p><span class="verso-ref">Hebreos 1:3 NVI</span></p><span class="verso-text">«...se sentó a la derecha de la Majestad en las alturas.»</span>
   <div class="tesis-central">En la tierra, los hombres le pusieron símbolos de burla.<br>En el cielo, el Padre los convirtió en realidad eterna.</div>
-
   <div class="separador">✦</div>
 
-  <div class="min-section">
-    <div class="min-title">I. La Corona de Espinas</div>
-    <div class="min-sub">Maldición <span class="min-arrow">→</span> Gloria</div>
-    <div class="min-body">Los espinos nacieron de la maldición de Adán. Esos mismos espinos fueron puestos sobre Jesús. Él cargó el fruto de la maldición.</div>
-    <p><span class="verso-ref">Génesis 3:17-18</span></p><span class="verso-text">«Maldita será la tierra por tu causa... espinos y cardos te producirá.»</span>
-    <p><span class="verso-ref">Mateo 27:29</span></p><span class="verso-text">«Y pusieron sobre su cabeza una corona tejida de espinas.»</span>
-    <p><span class="verso-ref">Hebreos 2:9</span></p><span class="verso-text">«Pero vemos a Jesús, coronado de gloria y de honra.»</span>
-    <p><span class="verso-ref">Isaías 61:3</span></p><span class="verso-text">«...gloria en lugar de ceniza, óleo de gozo en lugar de luto.»</span>
-    <div class="min-frase">«Le pusieron espinas. El Padre le puso gloria. Y lo que Él lleva, tú lo heredas.»</div>
-  </div>
+  <div class="min-section"><div class="min-title">I. La Corona de Espinas</div><div class="min-sub">Maldición <span class="min-arrow">→</span> Gloria</div><div class="min-body">Los espinos nacieron de la maldición de Adán. Esos mismos espinos fueron puestos sobre Jesús. Él cargó el fruto de la maldición.</div><p><span class="verso-ref">Gn 3:17-18</span></p><span class="verso-text">«¡Maldita será la tierra por tu culpa! ...Te producirá cardos y espinas.»</span><p><span class="verso-ref">Mt 27:29</span></p><span class="verso-text">«Luego trenzaron una corona de espinas y se la colocaron en la cabeza.»</span><p><span class="verso-ref">He 2:9</span></p><span class="verso-text">«Sin embargo, vemos a Jesús... coronado de gloria y honra.»</span><p><span class="verso-ref">Is 61:3</span></p><span class="verso-text">«...una corona de belleza en vez de cenizas, aceite de alegría en vez de luto.»</span><div class="min-frase">«Le pusieron espinas. El Padre le puso gloria. Y lo que Él lleva, tú lo heredas.»</div></div>
 
-  <div class="min-section">
-    <div class="min-title">II. El Manto Púrpura</div>
-    <div class="min-sub">Parodia <span class="min-arrow">→</span> Majestad</div>
-    <div class="min-body">Lo vistieron de escarlata como burla, pero cumplían la profecía de Judá sin saberlo. Su realeza no dependía de un manto prestado.</div>
-    <p><span class="verso-ref">Mateo 27:28</span></p><span class="verso-text">«Le echaron encima un manto de escarlata.»</span>
-    <p><span class="verso-ref">Génesis 49:10</span></p><span class="verso-text">«No será quitado el cetro de Judá... hasta que venga Siloh.»</span>
-    <p><span class="verso-ref">Salmo 93:1</span></p><span class="verso-text">«Jehová reina; se vistió de magnificencia; se ciñó de poder.»</span>
-    <p><span class="verso-ref">Daniel 7:14</span></p><span class="verso-text">«Y le fue dado dominio, gloria y reino.»</span>
-    <p><span class="verso-ref">Isaías 61:10</span></p><span class="verso-text">«Me vistió con vestiduras de salvación, me rodeó de manto de justicia.»</span>
-    <div class="min-frase">«Lo vistieron de burla. El Padre lo vistió de majestad. Y a ti te vistió de justicia.»</div>
-  </div>
+  <div class="min-section"><div class="min-title">II. El Manto Púrpura</div><div class="min-sub">Parodia <span class="min-arrow">→</span> Majestad</div><div class="min-body">Lo vistieron de escarlata como burla, cumpliendo la profecía de Judá sin saberlo.</div><p><span class="verso-ref">Mt 27:28</span></p><span class="verso-text">«Le quitaron la ropa y le pusieron un manto de color escarlata.»</span><p><span class="verso-ref">Gn 49:10</span></p><span class="verso-text">«El cetro no se apartará de Judá... hasta que llegue el verdadero rey.»</span><p><span class="verso-ref">Sal 93:1</span></p><span class="verso-text">«El Señor reina, revestido de esplendor; se ha revestido de grandeza.»</span><p><span class="verso-ref">Dn 7:14</span></p><span class="verso-text">«Se le dio autoridad, poder y majestad. ¡Todos los pueblos lo adoraron!»</span><p><span class="verso-ref">Is 61:10</span></p><span class="verso-text">«Me vistió con ropas de salvación y me cubrió con el manto de la justicia.»</span><div class="min-frase">«Lo vistieron de burla. El Padre lo vistió de majestad. Y a ti te vistió de justicia.»</div></div>
 
-  <div class="min-section">
-    <div class="min-title">III. La Caña en Su Mano</div>
-    <div class="min-sub">Palo de burla <span class="min-arrow">→</span> Toda potestad</div>
-    <div class="min-body">Le dieron una caña como cetro falso y lo golpearon con ella. La misma mano sustentaba los universos.</div>
-    <p><span class="verso-ref">Mateo 27:29-30</span></p><span class="verso-text">«Pusieron una caña en su mano derecha... le quitaron la caña, y le golpeaban.»</span>
-    <p><span class="verso-ref">Hebreos 1:3</span></p><span class="verso-text">«...sustentando todas las cosas con la palabra de su poder.»</span>
-    <p><span class="verso-ref">Mateo 28:18</span></p><span class="verso-text">«Toda potestad me es dada en el cielo y en la tierra.»</span>
-    <p><span class="verso-ref">Salmo 110:2</span></p><span class="verso-text">«Jehová enviará desde Sion la vara de tu poder; domina en medio de tus enemigos.»</span>
-    <p><span class="verso-ref">Lucas 10:19</span></p><span class="verso-text">«He aquí os doy potestad... sobre toda fuerza del enemigo, y nada os dañará.»</span>
-    <div class="min-frase">«Le dieron un palo. El Padre le dio toda potestad. Y esa potestad opera en ti.»</div>
-  </div>
+  <div class="min-section"><div class="min-title">III. La Caña en Su Mano</div><div class="min-sub">Palo de burla <span class="min-arrow">→</span> Toda autoridad</div><div class="min-body">Le dieron una caña como cetro falso y lo golpearon con ella. La misma mano sostenía los universos.</div><p><span class="verso-ref">Mt 27:29-30</span></p><span class="verso-text">«Le pusieron una caña en la mano derecha... le golpeaban la cabeza.»</span><p><span class="verso-ref">He 1:3</span></p><span class="verso-text">«El Hijo... sostiene todas las cosas con su palabra poderosa.»</span><p><span class="verso-ref">Mt 28:18</span></p><span class="verso-text">«Se me ha dado toda autoridad en el cielo y en la tierra.»</span><p><span class="verso-ref">Sal 110:2</span></p><span class="verso-text">«El Señor extenderá desde Sion el poder de tu cetro. ¡Domina en medio de tus enemigos!»</span><p><span class="verso-ref">Lc 10:19</span></p><span class="verso-text">«Les he dado autoridad... para vencer todo el poder del enemigo.»</span><div class="min-frase">«Le dieron un palo. El Padre le dio toda autoridad. Y esa autoridad opera en ti.»</div></div>
 
-  <div class="min-section">
-    <div class="min-title">IV. La Rodilla Doblada</div>
-    <div class="min-sub">Sarcasmo <span class="min-arrow">→</span> Adoración</div>
-    <div class="min-body">Se arrodillaron burlándose. Fueron los primeros en cumplir la profecía — la rodilla se dobló igual.</div>
-    <p><span class="verso-ref">Mateo 27:29</span></p><span class="verso-text">«E hincando la rodilla, le escarnecían: ¡Salve, Rey de los judíos!»</span>
-    <p><span class="verso-ref">Filipenses 2:10-11</span></p><span class="verso-text">«Para que en el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span>
-    <div class="min-frase">«Se arrodillaron para burlarse. El universo se arrodilló para adorar. Tu rodilla voluntaria es la que Él esperó.»</div>
-  </div>
+  <div class="min-section"><div class="min-title">IV. La Rodilla Doblada</div><div class="min-sub">Sarcasmo <span class="min-arrow">→</span> Adoración</div><div class="min-body">Se arrodillaron burlándose. Fueron los primeros en cumplir la profecía — la rodilla se dobló igual.</div><p><span class="verso-ref">Mt 27:29</span></p><span class="verso-text">«Arrodillándose delante de él, se burlaban: ¡Salve, rey de los judíos!»</span><p><span class="verso-ref">Fil 2:10-11</span></p><span class="verso-text">«Para que ante el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span><div class="min-frase">«Se arrodillaron para burlarse. El universo se arrodilló para adorar. Tu rodilla voluntaria es la que Él esperó.»</div></div>
 
-  <div class="min-section">
-    <div class="min-title">V. El Letrero de Pilato</div>
-    <div class="min-sub">Condena <span class="min-arrow">→</span> Nombre eterno</div>
-    <div class="min-body">Pilato escribió «Rey de los Judíos» en hebreo, griego y latín — religión, cultura y poder. No pudo retractarse.</div>
-    <p><span class="verso-ref">Juan 19:19-20</span></p><span class="verso-text">«JESÚS NAZARENO, REY DE LOS JUDÍOS. Escrito en hebreo, en griego y en latín.»</span>
-    <p><span class="verso-ref">Juan 19:22</span></p><span class="verso-text">«Respondió Pilato: Lo que he escrito, he escrito.»</span>
-    <p><span class="verso-ref">Filipenses 2:9</span></p><span class="verso-text">«Dios lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre.»</span>
-    <div class="min-frase">«Escribió su título en un madero. El Padre lo escribió en la eternidad. Y sobre ti escribió: hijo, hija.»</div>
-  </div>
+  <div class="min-section"><div class="min-title">V. El Letrero de Pilato</div><div class="min-sub">Condena <span class="min-arrow">→</span> Nombre eterno</div><div class="min-body">Pilato escribió «Rey de los Judíos» en arameo, latín y griego — religión, poder y cultura. No pudo retractarse.</div><p><span class="verso-ref">Jn 19:19-20</span></p><span class="verso-text">«JESÚS DE NAZARET, REY DE LOS JUDÍOS. Escrito en arameo, latín y griego.»</span><p><span class="verso-ref">Jn 19:22</span></p><span class="verso-text">«—Lo que he escrito, escrito queda —les contestó Pilato.»</span><p><span class="verso-ref">Fil 2:9</span></p><span class="verso-text">«Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre.»</span><div class="min-frase">«Escribió su título en un madero. El Padre lo escribió en la eternidad. Y sobre ti escribió: hijo, hija.»</div></div>
 
-  <div class="min-section">
-    <div class="min-title">VI. Los Dados Sobre Su Ropa</div>
-    <div class="min-sub">Despojos <span class="min-arrow">→</span> Herencia</div>
-    <div class="min-body">Soldados echaron suertes sobre su túnica sin costura, cumpliendo el Salmo 22 sin saberlo. La túnica sacerdotal no fue rota. En el cielo, Él reparte.</div>
-    <p><span class="verso-ref">Juan 19:23-24</span></p><span class="verso-text">«La túnica era sin costura... dijeron: No la partamos, sino echemos suertes.»</span>
-    <p><span class="verso-ref">Salmo 22:18</span></p><span class="verso-text">«Repartieron entre sí mis vestidos, y sobre mi ropa echaron suertes.»</span>
-    <p><span class="verso-ref">Efesios 4:8</span></p><span class="verso-text">«Subiendo a lo alto, llevó cautiva la cautividad, y dio dones a los hombres.»</span>
-    <p><span class="verso-ref">Apocalipsis 3:21</span></p><span class="verso-text">«Al que venciere, le daré que se siente conmigo en mi trono.»</span>
-    <p><span class="verso-ref">Hebreos 4:16</span></p><span class="verso-text">«Acerquémonos confiadamente al trono de la gracia.»</span>
-    <p><span class="verso-ref">Romanos 8:17</span></p><span class="verso-text">«Herederos de Dios y coherederos con Cristo.»</span>
-    <div class="min-frase">«Le quitaron todo. Él da todo. Repartieron despojos — Él reparte herencia. Tú eres coheredero.»</div>
-  </div>
+  <div class="min-section"><div class="min-title">VI. Los Dados Sobre Su Ropa</div><div class="min-sub">Despojos <span class="min-arrow">→</span> Herencia</div><div class="min-body">Soldados echaron suertes sobre su túnica sin costura, cumpliendo el Salmo 22 sin saberlo. La túnica sacerdotal no fue rota. En el cielo, Él reparte.</div><p><span class="verso-ref">Jn 19:23-24</span></p><span class="verso-text">«La túnica no tenía costura... —No la dividamos. Echemos suertes.»</span><p><span class="verso-ref">Sal 22:18</span></p><span class="verso-text">«Se reparten entre ellos mi ropa y sobre mi vestidura echan suertes.»</span><p><span class="verso-ref">Ef 4:8</span></p><span class="verso-text">«Cuando ascendió a lo alto... dio dones a los hombres.»</span><p><span class="verso-ref">Ap 3:21</span></p><span class="verso-text">«Al que salga vencedor le daré el derecho de sentarse conmigo en mi trono.»</span><p><span class="verso-ref">He 4:16</span></p><span class="verso-text">«Acerquémonos confiadamente al trono de la gracia.»</span><p><span class="verso-ref">Ro 8:17</span></p><span class="verso-text">«Si somos hijos, somos herederos; herederos de Dios y coherederos con Cristo.»</span><div class="min-frase">«Le quitaron todo. Él da todo. Repartieron despojos — Él reparte herencia. Tú eres coheredero.»</div></div>
 
-  <div class="min-conclusion">
-    <div class="min-title" style="text-align:center">De la Sombra a la Realidad</div><br>
-    <p style="text-align:center;font-size:.9375em;line-height:1.8">Espinas <span class="min-arrow">→</span> Gloria · Manto <span class="min-arrow">→</span> Majestad · Caña <span class="min-arrow">→</span> Potestad<br>Rodilla <span class="min-arrow">→</span> Adoración · Letrero <span class="min-arrow">→</span> Nombre eterno · Dados <span class="min-arrow">→</span> Herencia</p><br>
-    <p style="text-align:center;font-style:italic;color:var(--ink-light)">Todo lo que los hombres le pusieron en burla, <b>el Padre se lo puso en gloria.</b></p><br>
-    <p><span class="verso-ref">Filipenses 2:9-11</span></p>
-    <span class="verso-text">«Por lo cual Dios también lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre, para que en el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span>
-  </div>
+  <div class="min-conclusion"><div class="min-title" style="text-align:center">De la Sombra a la Realidad</div><br><p style="text-align:center;font-size:.85em;line-height:1.8">Espinas <span class="min-arrow">→</span> Gloria · Manto <span class="min-arrow">→</span> Majestad · Caña <span class="min-arrow">→</span> Autoridad<br>Rodilla <span class="min-arrow">→</span> Adoración · Letrero <span class="min-arrow">→</span> Nombre eterno · Dados <span class="min-arrow">→</span> Herencia</p><br><p style="text-align:center;font-style:italic;color:var(--ink-light)">Todo lo que los hombres le pusieron en burla, <b>el Padre se lo puso en gloria.</b></p><br><p><span class="verso-ref">Filipenses 2:9-11 NVI</span></p><span class="verso-text">«Por eso Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre, para que ante el nombre de Jesús se doble toda rodilla en el cielo y en la tierra y debajo de la tierra, y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</span></div>
 </div>
 
-<!-- ===================== TAB PRESENTACIÓN ===================== -->
+<!-- ===== PRESENTACIÓN ===== -->
 <div class="content tab-content" id="tab-presentacion" style="padding:0">
+  <div class="pres-slide"><div class="pres-buena">Buena Noticia</div><div class="pres-verso-ref">Efesios 2:6 NVI</div><div class="pres-verso-text">«Y en unión con Cristo Jesús, Dios nos resucitó y nos hizo sentar con él en las regiones celestiales.»</div><div class="pres-titulo">Una Corona, Una Victoria</div><div class="pres-sub">Los símbolos que la tierra no entendió y el cielo consumó</div><div class="pres-verso-ref">Lucas 24:50-51 NVI</div><div class="pres-verso-text">«Mientras los bendecía, se alejó de ellos y fue llevado al cielo.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-buena">Buena Noticia</div>
-    <div class="pres-verso-ref">Efesios 2:6</div>
-    <div class="pres-verso-text">«Y juntamente con él nos resucitó, y asimismo nos hizo sentar en los lugares celestiales con Cristo Jesús.»</div>
-    <div class="pres-titulo">Una Corona, Una Victoria</div>
-    <div class="pres-sub">Los símbolos que la tierra no entendió y el cielo consumó</div>
-    <div class="pres-verso-ref">Lucas 24:50-51</div>
-    <div class="pres-verso-text">«Mientras los bendecía, se separó de ellos y fue llevado al cielo.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-title" style="font-size:1.4em;max-width:550px;line-height:1.4">En la tierra, los hombres le pusieron símbolos de burla.</div><br><div class="pres-section-title" style="font-size:1.4em;max-width:550px;line-height:1.4;color:var(--gold)">En el cielo, el Padre los convirtió en realidad eterna.</div><br><div class="pres-verso-ref">Hebreos 1:3 NVI</div><div class="pres-verso-text">«...se sentó a la derecha de la Majestad en las alturas.»</div><div class="pres-verso-ref">Filipenses 2:9 NVI</div><div class="pres-verso-text">«Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-title" style="font-size:1.75em;max-width:550px;line-height:1.4">En la tierra, los hombres le pusieron símbolos de burla.</div><br>
-    <div class="pres-section-title" style="font-size:1.75em;max-width:550px;line-height:1.4;color:var(--gold)">En el cielo, el Padre los convirtió en realidad eterna.</div><br>
-    <div class="pres-verso-ref">Hebreos 1:3</div>
-    <div class="pres-verso-text">«...se sentó a la diestra de la Majestad en las alturas.»</div>
-    <div class="pres-verso-ref">Filipenses 2:9</div>
-    <div class="pres-verso-text">«Dios lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-num">I</div><div class="pres-section-title">La Corona de Espinas</div><div class="pres-section-sub">Maldición → Gloria</div><div class="pres-verso-ref">Mt 27:29</div><div class="pres-verso-text">«Trenzaron una corona de espinas y se la colocaron en la cabeza.»</div><div class="pres-verso-ref">Gn 3:17-18</div><div class="pres-verso-text">«¡Maldita será la tierra! ...Te producirá cardos y espinas.»</div><div class="pres-verso-ref">He 2:9</div><div class="pres-verso-text">«Vemos a Jesús... coronado de gloria y honra.»</div><div class="pres-verso-ref">Is 61:3</div><div class="pres-verso-text">«Una corona de belleza en vez de cenizas, aceite de alegría en vez de luto.»</div><div class="pres-frase">«Le pusieron espinas. El Padre le puso gloria. Y lo que Él lleva, tú lo heredas.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-num">I</div>
-    <div class="pres-section-title">La Corona de Espinas</div>
-    <div class="pres-section-sub">Maldición en la tierra → Gloria en el cielo</div>
-    <div class="pres-verso-ref">Mateo 27:29</div><div class="pres-verso-text">«Y pusieron sobre su cabeza una corona tejida de espinas.»</div>
-    <div class="pres-verso-ref">Génesis 3:17-18</div><div class="pres-verso-text">«Maldita será la tierra... espinos y cardos te producirá.»</div>
-    <div class="pres-verso-ref">Hebreos 2:9</div><div class="pres-verso-text">«Vemos a Jesús, coronado de gloria y de honra.»</div>
-    <div class="pres-verso-ref">Isaías 61:3</div><div class="pres-verso-text">«Gloria en lugar de ceniza, óleo de gozo en lugar de luto.»</div>
-    <div class="pres-frase">«Le pusieron espinas. El Padre le puso gloria. Y lo que Él lleva, tú lo heredas.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-num">II</div><div class="pres-section-title">El Manto Púrpura</div><div class="pres-section-sub">Parodia → Majestad</div><div class="pres-verso-ref">Mt 27:28</div><div class="pres-verso-text">«Le pusieron un manto de color escarlata.»</div><div class="pres-verso-ref">Gn 49:10</div><div class="pres-verso-text">«El cetro no se apartará de Judá... hasta que llegue el verdadero rey.»</div><div class="pres-verso-ref">Sal 93:1</div><div class="pres-verso-text">«El Señor reina, revestido de esplendor; se ha revestido de grandeza.»</div><div class="pres-verso-ref">Is 61:10</div><div class="pres-verso-text">«Me vistió con ropas de salvación y me cubrió con el manto de la justicia.»</div><div class="pres-frase">«Lo vistieron de burla. El Padre lo vistió de majestad. Y a ti te vistió de justicia.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-num">II</div>
-    <div class="pres-section-title">El Manto Púrpura</div>
-    <div class="pres-section-sub">Parodia en la tierra → Majestad en el cielo</div>
-    <div class="pres-verso-ref">Mateo 27:28</div><div class="pres-verso-text">«Le echaron encima un manto de escarlata.»</div>
-    <div class="pres-verso-ref">Génesis 49:10</div><div class="pres-verso-text">«No será quitado el cetro de Judá... hasta que venga Siloh.»</div>
-    <div class="pres-verso-ref">Salmo 93:1</div><div class="pres-verso-text">«Jehová reina; se vistió de magnificencia; se ciñó de poder.»</div>
-    <div class="pres-verso-ref">Isaías 61:10</div><div class="pres-verso-text">«Me vistió con vestiduras de salvación, me rodeó de manto de justicia.»</div>
-    <div class="pres-frase">«Lo vistieron de burla. El Padre lo vistió de majestad. Y a ti te vistió de justicia.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-num">III</div><div class="pres-section-title">La Caña en Su Mano</div><div class="pres-section-sub">Palo de burla → Toda autoridad</div><div class="pres-verso-ref">Mt 27:29-30</div><div class="pres-verso-text">«Le pusieron una caña en la mano derecha... le golpeaban la cabeza.»</div><div class="pres-verso-ref">He 1:3</div><div class="pres-verso-text">«Sostiene todas las cosas con su palabra poderosa.»</div><div class="pres-verso-ref">Mt 28:18</div><div class="pres-verso-text">«Se me ha dado toda autoridad en el cielo y en la tierra.»</div><div class="pres-verso-ref">Lc 10:19</div><div class="pres-verso-text">«Les he dado autoridad para vencer todo el poder del enemigo.»</div><div class="pres-frase">«Le dieron un palo. El Padre le dio toda autoridad. Y esa autoridad opera en ti.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-num">III</div>
-    <div class="pres-section-title">La Caña en Su Mano</div>
-    <div class="pres-section-sub">Palo de burla → Toda potestad</div>
-    <div class="pres-verso-ref">Mateo 27:29-30</div><div class="pres-verso-text">«Pusieron una caña en su mano derecha... le golpeaban en la cabeza.»</div>
-    <div class="pres-verso-ref">Hebreos 1:3</div><div class="pres-verso-text">«Sustentando todas las cosas con la palabra de su poder.»</div>
-    <div class="pres-verso-ref">Mateo 28:18</div><div class="pres-verso-text">«Toda potestad me es dada en el cielo y en la tierra.»</div>
-    <div class="pres-verso-ref">Lucas 10:19</div><div class="pres-verso-text">«Os doy potestad sobre toda fuerza del enemigo, y nada os dañará.»</div>
-    <div class="pres-frase">«Le dieron un palo. El Padre le dio toda potestad. Y esa potestad opera en ti.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-num">IV</div><div class="pres-section-title">La Rodilla que se Dobló Primero</div><div class="pres-section-sub">Sarcasmo → Adoración</div><div class="pres-verso-ref">Mt 27:29</div><div class="pres-verso-text">«Arrodillándose, se burlaban: ¡Salve, rey de los judíos!»</div><div class="pres-verso-ref">Fil 2:10-11</div><div class="pres-verso-text">«Ante el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor.»</div><div class="pres-frase">«Se arrodillaron para burlarse. El universo se arrodilló para adorar. Tu rodilla voluntaria es la que Él esperó.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-num">IV</div>
-    <div class="pres-section-title">La Rodilla que se Dobló Primero</div>
-    <div class="pres-section-sub">Sarcasmo en la tierra → Adoración en el cielo</div>
-    <div class="pres-verso-ref">Mateo 27:29</div><div class="pres-verso-text">«Hincando la rodilla, le escarnecían: ¡Salve, Rey de los judíos!»</div>
-    <div class="pres-verso-ref">Filipenses 2:10-11</div><div class="pres-verso-text">«En el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor.»</div>
-    <div class="pres-frase">«Se arrodillaron para burlarse. El universo se arrodilló para adorar. Tu rodilla voluntaria es la que Él esperó.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-num">V</div><div class="pres-section-title">El Letrero de Pilato</div><div class="pres-section-sub">Condena → Nombre eterno</div><div class="pres-verso-ref">Jn 19:19-20</div><div class="pres-verso-text">«JESÚS DE NAZARET, REY DE LOS JUDÍOS. Escrito en arameo, latín y griego.»</div><div class="pres-verso-ref">Jn 19:22</div><div class="pres-verso-text">«—Lo que he escrito, escrito queda.»</div><div class="pres-verso-ref">Fil 2:9</div><div class="pres-verso-text">«Dios lo exaltó hasta lo sumo y le otorgó el nombre que está sobre todo nombre.»</div><div class="pres-frase">«Escribió su título en un madero. El Padre lo escribió en la eternidad. Y sobre ti escribió: hijo, hija.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-num">V</div>
-    <div class="pres-section-title">El Letrero de Pilato</div>
-    <div class="pres-section-sub">Condena en la tierra → Nombre eterno en el cielo</div>
-    <div class="pres-verso-ref">Juan 19:19-20</div><div class="pres-verso-text">«JESÚS NAZARENO, REY DE LOS JUDÍOS. Escrito en hebreo, griego y latín.»</div>
-    <div class="pres-verso-ref">Juan 19:22</div><div class="pres-verso-text">«Lo que he escrito, he escrito.»</div>
-    <div class="pres-verso-ref">Filipenses 2:9</div><div class="pres-verso-text">«Dios lo exaltó hasta lo sumo, y le dio un nombre que es sobre todo nombre.»</div>
-    <div class="pres-frase">«Escribió su título en un madero. El Padre lo escribió en la eternidad. Y sobre ti escribió: hijo, hija.»</div>
-  </div>
+  <div class="pres-slide"><div class="pres-section-num">VI</div><div class="pres-section-title">Los Dados Sobre Su Ropa</div><div class="pres-section-sub">Despojos → Herencia</div><div class="pres-verso-ref">Jn 19:23-24</div><div class="pres-verso-text">«La túnica no tenía costura... —No la dividamos. Echemos suertes.»</div><div class="pres-verso-ref">Sal 22:18</div><div class="pres-verso-text">«Se reparten mi ropa y sobre mi vestidura echan suertes.»</div><div class="pres-verso-ref">Ef 4:8</div><div class="pres-verso-text">«Cuando ascendió a lo alto... dio dones a los hombres.»</div><div class="pres-verso-ref">Ro 8:17</div><div class="pres-verso-text">«Herederos de Dios y coherederos con Cristo.»</div><div class="pres-frase">«Le quitaron todo. Él da todo. Repartieron despojos — Él reparte herencia. Tú eres coheredero.»</div></div>
 
-  <div class="pres-slide">
-    <div class="pres-section-num">VI</div>
-    <div class="pres-section-title">Los Dados Sobre Su Ropa</div>
-    <div class="pres-section-sub">Despojos en la tierra → Herencia desde el cielo</div>
-    <div class="pres-verso-ref">Juan 19:23-24</div><div class="pres-verso-text">«La túnica era sin costura... No la partamos, sino echemos suertes.»</div>
-    <div class="pres-verso-ref">Salmo 22:18</div><div class="pres-verso-text">«Repartieron entre sí mis vestidos, y sobre mi ropa echaron suertes.»</div>
-    <div class="pres-verso-ref">Efesios 4:8</div><div class="pres-verso-text">«Subiendo a lo alto... dio dones a los hombres.»</div>
-    <div class="pres-verso-ref">Romanos 8:17</div><div class="pres-verso-text">«Herederos de Dios y coherederos con Cristo.»</div>
-    <div class="pres-frase">«Le quitaron todo. Él da todo. Repartieron despojos — Él reparte herencia. Tú eres coheredero.»</div>
-  </div>
-
-  <div class="pres-slide">
-    <div class="pres-section-title" style="font-size:1.625em;margin-bottom:1.25em">De la Sombra a la Realidad</div>
-    <div class="pres-arrow-row"><span class="pres-arrow-left">Corona de espinas</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Corona de gloria</span></div>
-    <div class="pres-arrow-row"><span class="pres-arrow-left">Manto de burla</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Vestido de majestad</span></div>
-    <div class="pres-arrow-row"><span class="pres-arrow-left">Caña de palo</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Toda potestad</span></div>
-    <div class="pres-arrow-row"><span class="pres-arrow-left">Rodilla sarcástica</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Toda rodilla en adoración</span></div>
-    <div class="pres-arrow-row"><span class="pres-arrow-left">Letrero de condena</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Nombre sobre todo nombre</span></div>
-    <div class="pres-arrow-row"><span class="pres-arrow-left">Despojos repartidos</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Herencia repartida</span></div>
-    <br>
-    <div class="pres-verso-ref">Filipenses 2:9-11</div>
-    <div class="pres-verso-text">«Dios lo exaltó hasta lo sumo... en el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</div>
-    <br>
-    <div class="pres-frase" style="border:none;padding:0;font-size:1.25em;color:var(--crimson)">Si Dios convirtió seis burlas en coronación...<br>¿qué no hará con lo que tú estás atravesando hoy?</div>
-  </div>
-
+  <div class="pres-slide"><div class="pres-section-title" style="font-size:1.3em;margin-bottom:1em">De la Sombra a la Realidad</div><div class="pres-arrow-row"><span class="pres-arrow-left">Corona de espinas</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Corona de gloria</span></div><div class="pres-arrow-row"><span class="pres-arrow-left">Manto de burla</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Vestido de majestad</span></div><div class="pres-arrow-row"><span class="pres-arrow-left">Caña de palo</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Toda autoridad</span></div><div class="pres-arrow-row"><span class="pres-arrow-left">Rodilla sarcástica</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Toda rodilla en adoración</span></div><div class="pres-arrow-row"><span class="pres-arrow-left">Letrero de condena</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Nombre sobre todo nombre</span></div><div class="pres-arrow-row"><span class="pres-arrow-left">Despojos repartidos</span><span class="pres-arrow-icon">→</span><span class="pres-arrow-right">Herencia repartida</span></div><br><div class="pres-verso-ref">Filipenses 2:9-11 NVI</div><div class="pres-verso-text">«Dios lo exaltó hasta lo sumo... ante el nombre de Jesús se doble toda rodilla... y toda lengua confiese que Jesucristo es el Señor, para gloria de Dios Padre.»</div><br><div class="pres-frase" style="border:none;padding:0;font-size:1.1em;color:var(--crimson)">Si Dios convirtió seis burlas en coronación...<br>¿qué no hará con lo que tú estás atravesando hoy?</div></div>
 </div>
 
-</div><!-- /notebook -->
-
+</div>
 <script>
-  let zoomLevel = 100;
-  const notebook = document.getElementById('notebook');
-
-  function zoomIn(){
-    if(zoomLevel >= 200) return;
-    zoomLevel += 10;
-    applyZoom();
-  }
-  function zoomOut(){
-    if(zoomLevel <= 60) return;
-    zoomLevel -= 10;
-    applyZoom();
-  }
-  function applyZoom(){
-    const scale = zoomLevel / 100;
-    notebook.style.fontSize = scale + 'em';
-    document.getElementById('zoomLabel').textContent = zoomLevel + '%';
-  }
-
+  let zoomLevel=100;const nb=document.getElementById('notebook');
+  function zoomIn(){if(zoomLevel>=200)return;zoomLevel+=10;applyZoom()}
+  function zoomOut(){if(zoomLevel<=60)return;zoomLevel-=10;applyZoom()}
+  function applyZoom(){nb.style.fontSize=(zoomLevel/100*20)+'px';document.getElementById('zoomLabel').textContent=zoomLevel+'%'}
   function execCmd(c){document.execCommand(c,false,null)}
   function execCmdVal(c,v){document.execCommand(c,false,v)}
-  function switchTab(tab,btn){
-    document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
-    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
-    document.getElementById('tab-'+tab).classList.add('active');
-    btn.classList.add('active');
-  }
-  document.addEventListener('keydown',function(e){
-    if(e.ctrlKey||e.metaKey){
-      switch(e.key.toLowerCase()){
-        case'b':e.preventDefault();execCmd('bold');break;
-        case'i':e.preventDefault();execCmd('italic');break;
-        case'u':e.preventDefault();execCmd('underline');break;
-        case'p':e.preventDefault();window.print();break;
-        case'=':case'+':e.preventDefault();zoomIn();break;
-        case'-':e.preventDefault();zoomOut();break;
-      }
-    }
-  });
+  function switchTab(tab,btn){document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));document.getElementById('tab-'+tab).classList.add('active');btn.classList.add('active')}
+  document.addEventListener('keydown',function(e){if(e.ctrlKey||e.metaKey){switch(e.key.toLowerCase()){case'b':e.preventDefault();execCmd('bold');break;case'i':e.preventDefault();execCmd('italic');break;case'u':e.preventDefault();execCmd('underline');break;case'p':e.preventDefault();window.print();break;case'=':case'+':e.preventDefault();zoomIn();break;case'-':e.preventDefault();zoomOut();break}}});
 </script>
 </body>
 </html>
